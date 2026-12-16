@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My School App - Learn Anywhere</title>
+<style>
+body{font-family:Arial;text-align:center;background:#eef2ff;padding:15px;margin:0}
+.top{background:#1a3cff;color:white;padding:25px 10px;border-radius:0 0 20px 20px}
+.top h1{margin:0;font-size:32px}
+.top p{margin:5px}
+.card{background:white;padding:20px;border-radius:15px;margin:15px 0;box-shadow:0 2px 10px #ccc}
+button{background:#1a3cff;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;margin:5px}
+input{padding:12px;width:80%;border:1px solid #ccc;border-radius:10px}
+</style>
+</head>
+<body>
 
+<div class="top">
+<h1>🎓 My School App</h1>
+<p><b>Learn Anywhere</b></p>
+<p>Serve Any School</p>
+</div>
+
+<div class="card">
+<h2>Welcome Student!</h2>
+<p>What is your name?</p>
+<input id="name" placeholder="Type your name">
+<br><br>
+<button onclick="greet()">Enter App</button>
+<p id="hello"></p>
+</div>
+
+<div class="card">
+<h2>📚 Subjects</h2>
+<button onclick="show('Maths')">Maths</button>
+<button onclick="show('English')">English</button>
+<button onclick="show('Science')">Science</button>
+<button onclick="show('ICT')">ICT</button>
+<p id="subject"></p>
+</div>
+
+<div class="card">
+<h2>📝 Quick Quiz</h2>
+<p>What is 5 + 5 ?</p>
+<button onclick="quiz(10)">10</button>
+<button onclick="quiz(11)">11</button>
+<button onclick="quiz(12)">12</button>
+<p id="quizResult"></p>
+</div>
+
+<div class="card">
+<h2>💬 Ask Assistant</h2>
+<input id="q" placeholder="Ask e.g. What is photosynthesis?">
+<br><br>
+<button onclick="ask()">Ask Now</button>
+<p id="answer"></p>
+</div>
+
+<p>© 2026 My School App - Learn Anywhere</p>
+
+<script>
+function greet(){
+let n=document.getElementById('name').value;
+document.getElementById('hello').innerHTML="Hello "+n+"! Welcome to My School App 🎉";
+}
+function show(s){
+document.getElementById('subject').innerHTML="You selected: <b>"+s+"</b> - Lessons coming soon!";
+}
+function quiz(a){
+if(a==10){document.getElementById('quizResult').innerHTML="✅ Correct! Well done!"}else{document.getElementById('quizResult').innerHTML="❌ Try again!"}
+}
+function ask(){
+let q=document.getElementById('q').value;
+document.getElementById('answer').innerHTML="Assistant: Good question about '"+q+"'. I will help you learn it! Keep studying.";
+}
+</script>
+</body>
+</html>
